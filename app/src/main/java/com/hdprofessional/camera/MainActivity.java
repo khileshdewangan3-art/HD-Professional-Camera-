@@ -37,7 +37,7 @@ public class MainActivity extends ComponentActivity {
  private Button button(String s){Button b=new Button(this);b.setText(s);b.setTextColor(Color.WHITE);b.setAllCaps(false);b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(9,15,14)));return b;}
  private void buildUi(){
   LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setBackgroundColor(Color.rgb(8,11,11));setContentView(root);
-  LinearLayout top=row();top.setBackgroundColor(Color.rgb(9,13,13));top.addView(button("⚡ Flash").also(v->v.setOnClickListener(x->toggleTorch())));top.addView(text("4:3",18),new LinearLayout.LayoutParams(0,55,1));top.addView(button("HD PRO"));root.addView(top);
+  LinearLayout top=row();top.setBackgroundColor(Color.rgb(9,13,13));Button flash=button("⚡ Flash");flash.setOnClickListener(x->toggleTorch());top.addView(flash);top.addView(text("4:3",18),new LinearLayout.LayoutParams(0,55,1));top.addView(button("HD PRO"));root.addView(top);
   FrameLayout frame=new FrameLayout(this);preview=new PreviewView(this);preview.setScaleType(PreviewView.ScaleType.FILL_CENTER);frame.addView(preview,new FrameLayout.LayoutParams(-1,-1));
   GridOverlay overlay=new GridOverlay();overlay.setVisibility(View.GONE);frame.addView(overlay,new FrameLayout.LayoutParams(-1,-1));
   status=text("Starting camera…",12);FrameLayout.LayoutParams sp=new FrameLayout.LayoutParams(-1,40,Gravity.BOTTOM);sp.leftMargin=10;frame.addView(status,sp);root.addView(frame,new LinearLayout.LayoutParams(-1,0,1));
