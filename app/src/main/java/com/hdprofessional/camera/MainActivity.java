@@ -28,9 +28,9 @@ public class MainActivity extends ComponentActivity {
  private ImageCapture imageCapture; private VideoCapture<Recorder> videoCapture; private Recording recording;
  private boolean front=false, gridOn=false, torchOn=false, nightOn=false; private TextView status, qualityLabel, shutter;
  private int qualityIndex=1; private final int[] qualities={0,1,2,3};
- private final Executor main=ContextCompat.getMainExecutor(this);
+ private Executor main;
  private final ActivityResultLauncher<String[]> permissionLauncher=registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), r->{ if(Boolean.TRUE.equals(r.get(Manifest.permission.CAMERA))) startCamera(); else status.setText("Camera permission required"); });
- @Override public void onCreate(Bundle b){super.onCreate(b);getWindow().setStatusBarColor(Color.rgb(8,11,11));getWindow().setNavigationBarColor(Color.rgb(8,11,11));buildUi();if(hasPermissions())startCamera();else permissionLauncher.launch(new String[]{Manifest.permission.CAMERA,Manifest.permission.RECORD_AUDIO});}
+ @Override public void onCreate(Bundle b){super.onCreate(b);main=ContextCompat.getMainExecutor(this);getWindow().setStatusBarColor(Color.rgb(8,11,11));getWindow().setNavigationBarColor(Color.rgb(8,11,11));buildUi();if(hasPermissions())startCamera();else permissionLauncher.launch(new String[]{Manifest.permission.CAMERA,Manifest.permission.RECORD_AUDIO});}
  private boolean hasPermissions(){return ContextCompat.checkSelfPermission(this,Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED;}
  private TextView text(String s,int size){TextView t=new TextView(this);t.setText(s);t.setTextColor(Color.WHITE);t.setTextSize(size);t.setGravity(Gravity.CENTER);return t;}
  private LinearLayout row(){LinearLayout l=new LinearLayout(this);l.setGravity(Gravity.CENTER);l.setOrientation(LinearLayout.HORIZONTAL);return l;}
